@@ -1,0 +1,21 @@
+/* AUDIT LOGS - monospaced timestamps, timeline rail; deliberately austere */
+.aud .ap-head { padding-bottom: 18px; border-bottom: 2px solid var(--navy); }
+.aud-lock { display: inline-flex; align-items: center; gap: 8px; padding: 7px 16px; border-radius: var(--r-pill); background: var(--navy); color: var(--lime); font-weight: 700; font-size: 13px; }
+.aud-card { overflow: hidden; }
+.aud-filters { display: flex; gap: 12px; flex-wrap: wrap; padding: 18px 20px; border-bottom: 1px solid var(--line); }
+.aud-search { flex: 1 1 280px; max-width: 420px; border-radius: var(--r-pill); }
+.aud-filters select { height: 46px; padding: 0 16px; border-radius: var(--r-pill); border: 1.5px solid var(--line); background: #fff; }
+.aud-list li { position: relative; display: grid; grid-template-columns: 190px 90px 1fr; gap: 16px; align-items: center; padding: 16px 24px 16px 44px; border-top: 1px solid var(--line); }
+.aud-list li:first-child { border-top: 0; }
+.aud-list li::before { content: ''; position: absolute; left: 22px; top: 0; bottom: 0; width: 2px; background: var(--line); }
+.aud-list li::after { content: ''; position: absolute; left: 17px; top: 50%; width: 12px; height: 12px; margin-top: -6px; border-radius: 50%; background: #fff; border: 3px solid var(--navy-2); }
+.aud-list time { font-family: ui-monospace, 'SFMono-Regular', Menlo, monospace; font-size: 12.5px; color: var(--muted-strong); }
+.aud-list .badge { justify-self: start; text-transform: capitalize; }
+.aud-body { display: flex; flex-direction: column; line-height: 1.4; min-width: 0; }
+.aud-body strong { color: var(--navy); font-size: 14.5px; }
+.aud-body small { color: var(--muted-strong); text-transform: capitalize; }
+.aud-body small b { text-transform: none; color: var(--ink); }
+@media (max-width: 760px) {
+  .aud-list li { grid-template-columns: 1fr; gap: 6px; padding-left: 44px; }
+  .aud-search { max-width: none; flex-basis: 100%; }
+}

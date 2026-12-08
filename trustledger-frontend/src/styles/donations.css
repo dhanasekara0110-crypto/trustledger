@@ -1,0 +1,20 @@
+/* DONATIONS - warm gold identity so it reads as clearly separate from payments */
+.don .ap-head h1 { color: #7a5510; }
+.don-banner {
+  display: flex; align-items: center; gap: 18px; flex-wrap: wrap; padding: 20px 24px; margin-bottom: 20px; border-radius: 28px;
+  background: linear-gradient(120deg, #fff6df 0%, #fdf0cd 60%, #f9e6b5 100%); border: 1px solid rgba(230, 184, 92, 0.6);
+}
+.don-seal { width: 58px; height: 58px; border-radius: 50%; display: grid; place-items: center; background: var(--gold); color: var(--navy); box-shadow: 0 0 0 8px rgba(230, 184, 92, 0.25); flex-shrink: 0; }
+.don-banner strong { color: var(--navy); font-size: 17px; }
+.don-banner p { color: #6b5320; font-size: 14px; }
+.don-sum { margin-left: auto; text-align: right; }
+.don-sum small { display: block; font-size: 12px; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; color: #6b5320; }
+.don-sum b { font-size: 26px; font-weight: 800; color: var(--navy); }
+.don-card { overflow: hidden; }
+.don-filters { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; padding: 18px 20px; border-bottom: 1px solid var(--line); }
+.don-search { flex: 1 1 260px; max-width: 360px; border-radius: var(--r-pill); }
+.don-date { display: inline-flex; align-items: center; gap: 8px; font-size: 13px; font-weight: 700; color: var(--muted-strong); }
+.don-date input { height: 46px; padding: 0 14px; border-radius: var(--r-pill); border: 1.5px solid var(--line); background: #fff; font-size: 14.5px; }
+.don-sub { display: block; color: var(--muted-strong); }
+.don .num { color: #7a5510; }
+@media (max-width: 640px) { .don-sum { margin-left: 0; text-align: left; } .don-search { max-width: none; flex-basis: 100%; } }

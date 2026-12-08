@@ -1,0 +1,27 @@
+/* SECURITY - shield-toned cards with an emerald/navy header rule and tick lists */
+.sec .ap-head h1::before { content: ''; display: inline-block; width: 14px; height: 14px; margin-right: 12px; border-radius: 4px 4px 50% 50%; background: var(--emerald); vertical-align: middle; }
+.sec-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 20px; }
+.sec-card { padding: 28px; display: flex; flex-direction: column; gap: 18px; border-top: 5px solid var(--navy); }
+.sec-card:nth-child(2) { border-top-color: var(--emerald); }
+.sec-card:nth-child(3) { border-top-color: var(--gold); }
+.sec-card:nth-child(4) { border-top-color: var(--navy-2); }
+.sec-card h3 { display: flex; align-items: center; gap: 10px; font-size: 18px; }
+.sec-card h3 svg { color: var(--emerald); }
+.sec-sub { margin-top: 10px; }
+.sec-card dl { margin: 0; }
+.sec-card dl > div { display: flex; justify-content: space-between; gap: 16px; padding: 12px 0; border-bottom: 1px solid var(--line); }
+.sec-card dt { color: var(--muted-strong); font-weight: 600; }
+.sec-card dd { margin: 0; font-weight: 700; color: var(--navy); text-align: right; overflow-wrap: anywhere; }
+.sec-card .btn { align-self: flex-start; }
+.sec-perms { display: flex; flex-direction: column; gap: 12px; }
+.sec-perms li { display: flex; gap: 12px; align-items: flex-start; font-weight: 600; color: var(--navy); }
+.sec-perms small { display: block; font-weight: 500; color: var(--muted-strong); }
+.sec-tick { width: 24px; height: 24px; border-radius: 50%; display: grid; place-items: center; font-size: 12px; font-weight: 800; flex-shrink: 0; }
+.sec-perms .on .sec-tick { background: var(--ok-soft); color: var(--emerald-strong); }
+.sec-perms .off .sec-tick { background: var(--danger-soft); color: var(--danger); }
+.sec-planned { display: flex; flex-direction: column; align-items: flex-start; gap: 10px; padding: 16px; border-radius: 18px; background: var(--bg); border: 1px dashed rgba(20, 43, 69, 0.25); }
+.sec-planned p { color: var(--muted-strong); font-size: 14px; }
+.sec-planned code { background: rgba(20, 43, 69, 0.08); padding: 1px 6px; border-radius: 6px; font-size: 12.5px; }
+.sec-logins li { display: flex; justify-content: space-between; gap: 12px; padding: 10px 0; border-bottom: 1px solid var(--line); font-weight: 600; }
+.sec-logins time { color: var(--muted-strong); font-weight: 500; font-size: 13.5px; }
+@media (max-width: 900px) { .sec-grid { grid-template-columns: 1fr; } }

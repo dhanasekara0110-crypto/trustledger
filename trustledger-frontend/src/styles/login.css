@@ -1,0 +1,25 @@
+/* LOGIN - split screen: dark ring-art panel + clean form */
+.login { min-height: 100vh; display: grid; grid-template-columns: 1fr 1fr; }
+.lg-panel {
+  position: relative; overflow: hidden; display: flex; align-items: flex-end; padding: 64px; color: #fff;
+  background: radial-gradient(circle at 30% 25%, #25577f 0%, transparent 60%), linear-gradient(160deg, var(--navy) 0%, var(--navy-950) 100%);
+}
+.lg-ring { position: absolute; border-radius: 50%; border-style: solid; }
+.lg-ring.r1 { width: 520px; aspect-ratio: 1; top: -140px; right: -160px; border-width: 54px; border-color: rgba(193, 255, 114, 0.14); }
+.lg-ring.r2 { width: 320px; aspect-ratio: 1; top: 34%; left: -110px; border-width: 30px; border-color: rgba(21, 154, 117, 0.25); }
+.lg-panel-copy { position: relative; max-width: 440px; }
+.lg-panel h2 { color: #fff; font-family: var(--font-display); text-transform: uppercase; letter-spacing: 0.04em; font-size: clamp(30px, 3.6vw, 46px); margin: 24px 0 14px; }
+.lg-panel p { color: rgba(255, 255, 255, 0.76); font-size: 17px; }
+.lg-panel .ring-icon { background: var(--navy-950); }
+
+.lg-form-side { display: grid; place-items: center; padding: 110px 24px 60px; background: var(--bg); }
+.lg-card { width: min(440px, 100%); display: flex; flex-direction: column; gap: 20px; background: #fff; padding: 40px 36px; border: 1px solid var(--line); border-radius: 28px; box-shadow: var(--shadow-md); }
+.lg-card h1 { font-family: var(--font-display); text-transform: uppercase; letter-spacing: 0.06em; font-size: 32px; }
+.lg-sub { margin-top: -12px; color: var(--muted-strong); }
+
+@media (max-width: 860px) {
+  .login { grid-template-columns: 1fr; }
+  .lg-panel { display: none; }
+  .lg-form-side { min-height: 100vh; background: linear-gradient(160deg, var(--navy) 0%, var(--navy-950) 100%); padding-top: 100px; }
+  .lg-card { padding: 30px 22px; }
+}

@@ -1,0 +1,31 @@
+/* REPORTS - document/statement aesthetic: ruled sheets, navy total band */
+.rep .ap-head h1 { padding-left: 16px; border-left: 6px solid var(--navy); }
+.rep-range { display: flex; align-items: center; justify-content: space-between; gap: 14px; flex-wrap: wrap; padding: 16px 22px; margin-bottom: 20px; }
+.rep-range-fields { display: flex; align-items: center; gap: 14px; flex-wrap: wrap; }
+.rep-range label { display: inline-flex; align-items: center; gap: 8px; font-weight: 700; font-size: 13px; color: var(--muted-strong); }
+.rep-range input { height: 44px; padding: 0 14px; border-radius: var(--r-pill); border: 1.5px solid var(--line); background: #fff; }
+.rep-print-title { display: none; font-size: 20px; margin-bottom: 16px; }
+.rep-kpis { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; margin-bottom: 20px; }
+.rep-kpis > div { padding: 22px 24px; background: #fff; border: 1px solid var(--line); border-radius: var(--r-lg); border-top: 5px solid var(--emerald); }
+.rep-kpis > div.gold { border-top-color: var(--gold); }
+.rep-kpis > div.total { background: var(--navy); border-color: var(--navy); border-top-color: var(--lime); }
+.rep-kpis span { font-size: 13px; font-weight: 700; color: var(--muted-strong); text-transform: uppercase; letter-spacing: 0.08em; }
+.rep-kpis strong { display: block; margin-top: 6px; font-size: clamp(24px, 2.6vw, 34px); font-weight: 800; letter-spacing: -0.02em; color: var(--navy); }
+.rep-kpis .total span { color: rgba(255, 255, 255, 0.7); }
+.rep-kpis .total strong { color: var(--lime); }
+.rep-kpis .loader, .rep-kpis .empty { grid-column: 1 / -1; }
+.rep-block { margin-bottom: 20px; overflow: hidden; }
+.rep-block .card-head { padding-bottom: 14px; }
+.rep-block .table tbody tr:nth-child(even) { background: rgba(20, 43, 69, 0.025); }
+@media (max-width: 760px) { .rep-kpis { grid-template-columns: 1fr; } }
+
+@media print {
+  .a-side, .a-head, .a-scrim, .ap-head, .rep-range, .card-head .btn, .a-menu { display: none !important; }
+  .a-main { margin-left: 0 !important; }
+  .a-content { padding: 0 !important; }
+  body { background: #fff; }
+  .rep-print-title { display: block; }
+  .card, .rep-kpis > div { box-shadow: none; break-inside: avoid; }
+  .rep-kpis > div.total { background: #fff; border-color: #999; }
+  .rep-kpis .total strong { color: var(--navy); }
+}

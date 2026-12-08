@@ -1,0 +1,22 @@
+/* Public footer - Poseify's slowly drifting pattern, drawn as an inline SVG ledger-ring tile */
+@keyframes footerDrift { from { background-position: 0 100%; } to { background-position: -800px 100%; } }
+
+.pfooter {
+  position: relative; color: rgba(255, 255, 255, 0.78); background-color: var(--navy-950); overflow: hidden;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='120' viewBox='0 0 200 120'%3E%3Cg fill='none' stroke='%23ffffff' stroke-opacity='.06' stroke-width='1.5'%3E%3Ccircle cx='50' cy='60' r='34'/%3E%3Ccircle cx='50' cy='60' r='20'/%3E%3Ccircle cx='150' cy='60' r='34'/%3E%3Ccircle cx='150' cy='60' r='20'/%3E%3Cpath d='M84 60h32'/%3E%3C/g%3E%3C/svg%3E");
+  background-repeat: repeat-x; background-position: 0 100%; animation: footerDrift 60s linear infinite;
+  padding-top: 72px;
+}
+.pfooter-grid { display: grid; grid-template-columns: 1.6fr 1fr 1.2fr; gap: 48px; padding-bottom: 56px; }
+.pfooter-brand p { margin-top: 18px; max-width: 360px; font-size: 15px; }
+.pfooter h4 { font-family: var(--font-display); text-transform: uppercase; letter-spacing: 0.18em; font-weight: 600; font-size: 15px; color: var(--lime); margin-bottom: 18px; }
+.pfooter li + li { margin-top: 10px; }
+.pfooter a { transition: color 0.2s; }
+.pfooter ul a:hover { color: var(--lime); }
+.pfooter-contact li { display: flex; gap: 10px; align-items: flex-start; }
+.pfooter-contact svg { margin-top: 3px; color: var(--lime); flex-shrink: 0; }
+.pfooter-bottom {
+  display: flex; justify-content: space-between; gap: 12px; flex-wrap: wrap; padding: 22px 0 28px;
+  border-top: 1px solid var(--line-dark); font-size: 13.5px; color: rgba(255, 255, 255, 0.6);
+}
+@media (max-width: 860px) { .pfooter-grid { grid-template-columns: 1fr; gap: 36px; } }

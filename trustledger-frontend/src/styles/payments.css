@@ -1,0 +1,32 @@
+/* PAYMENTS - ledger look: reassurance strip, filter bar, perforated paper receipt */
+.pay-ledger-note { display: flex; align-items: center; gap: 10px; padding: 12px 18px; margin-bottom: 18px; border-radius: var(--r-pill); background: var(--ok-soft); color: #0b6048; font-weight: 600; font-size: 14px; border: 1px solid rgba(21, 154, 117, 0.25); }
+.pay-card { overflow: hidden; }
+.pay-filters { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; padding: 18px 20px; border-bottom: 1px solid var(--line); }
+.pay-search { flex: 1 1 260px; max-width: 360px; border-radius: var(--r-pill); }
+.pay-select, .pay-date input { height: 46px; padding: 0 14px; border-radius: var(--r-pill); border: 1.5px solid var(--line); background: #fff; font-size: 14.5px; }
+.pay-date { display: inline-flex; align-items: center; gap: 8px; font-size: 13px; font-weight: 700; color: var(--muted-strong); }
+.pay .num { color: var(--emerald-strong); }
+
+/* receipt */
+.receipt { position: relative; padding: 28px 26px 22px; background: #fffdf7; border: 1px dashed rgba(20, 43, 69, 0.35); border-radius: 16px; font-family: var(--font-body); }
+.receipt::before, .receipt::after { content: ''; position: absolute; top: 76px; width: 22px; height: 22px; border-radius: 50%; background: #fff; border: 1px dashed rgba(20, 43, 69, 0.35); }
+.receipt::before { left: -12px; } .receipt::after { right: -12px; }
+.receipt-top { display: flex; justify-content: space-between; align-items: center; padding-bottom: 18px; border-bottom: 2px dotted rgba(20, 43, 69, 0.25); }
+.receipt-top b { font-family: var(--font-display); letter-spacing: 0.16em; font-size: 18px; color: var(--navy); }
+.receipt-top span { font-size: 12px; text-transform: uppercase; letter-spacing: 0.14em; color: var(--muted-strong); font-weight: 700; }
+.receipt-amount { font-size: 38px; font-weight: 800; color: var(--emerald-strong); text-align: center; padding: 22px 0 8px; letter-spacing: -0.02em; }
+.receipt dl { margin: 0; display: flex; flex-direction: column; gap: 10px; }
+.receipt dl > div { display: flex; justify-content: space-between; gap: 16px; font-size: 14.5px; }
+.receipt dt { color: var(--muted-strong); }
+.receipt dd { margin: 0; font-weight: 700; color: var(--navy); text-align: right; overflow-wrap: anywhere; }
+.receipt-foot { margin-top: 20px; font-size: 12px; color: var(--muted); text-align: center; }
+
+@media (max-width: 640px) { .pay-search { max-width: none; flex-basis: 100%; } .pay .table th:nth-child(4), .pay .table td:nth-child(4) { display: none; } }
+
+/* print: only the receipt */
+@media print {
+  body * { visibility: hidden !important; }
+  .receipt-print, .receipt-print * { visibility: visible !important; }
+  .receipt-print { position: fixed; left: 50%; top: 40px; transform: translateX(-50%); width: 380px; border: 1px solid #999; }
+  .receipt::before, .receipt::after { display: none; }
+}

@@ -1,0 +1,16 @@
+/* MEMBERS - directory feel: avatar rows, search-first toolbar */
+.members .ap-head h1::after { content: ''; display: block; width: 54px; height: 4px; margin-top: 10px; border-radius: 4px; background: var(--lime); box-shadow: 0 0 0 1px rgba(20, 43, 69, 0.08); }
+.mb-toast { margin-bottom: 16px; }
+.mb-card { overflow: hidden; }
+.mb-toolbar { display: flex; align-items: center; justify-content: space-between; gap: 14px; padding: 18px 20px; flex-wrap: wrap; border-bottom: 1px solid var(--line); background: linear-gradient(90deg, rgba(193, 255, 114, 0.12), transparent 40%); }
+.mb-search { flex: 1 1 320px; max-width: 460px; border-radius: var(--r-pill); }
+.mb-person { display: flex; align-items: center; gap: 14px; }
+.mb-person > div { display: flex; flex-direction: column; line-height: 1.3; }
+.mb-person a:hover { color: var(--emerald-strong); }
+.mb-person small { color: var(--muted-strong); max-width: 260px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.mb-av { width: 42px; height: 42px; border-radius: 50%; display: grid; place-items: center; background: var(--navy); color: var(--lime); font-weight: 800; font-size: 14px; flex-shrink: 0; }
+.mb-phone { display: inline-flex; align-items: center; gap: 6px; }
+.members .actions .icon-btn { width: 36px; height: 36px; }
+@media (max-width: 720px) {
+  .members .table th:nth-child(2), .members .table td:nth-child(2) { display: none; }
+}

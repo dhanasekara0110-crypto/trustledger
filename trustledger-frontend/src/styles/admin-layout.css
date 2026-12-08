@@ -1,0 +1,68 @@
+/* Admin workspace shell.
+   Poseify: dark navy rail + lime active marker. Studiova: airy light canvas,
+   hairline borders, pill avatar. Deliberately different from the public site. */
+.a-shell { --side-w: 264px; min-height: 100vh; display: flex; background: var(--bg); }
+
+.a-side {
+  position: fixed; inset: 0 auto 0 0; width: var(--side-w); z-index: 150; display: flex; flex-direction: column;
+  background: linear-gradient(180deg, var(--navy) 0%, var(--navy-950) 100%); color: rgba(255, 255, 255, 0.78);
+  padding: 22px 16px; overflow-y: auto; transition: transform 0.3s var(--ease);
+}
+.a-side-top { display: flex; align-items: center; justify-content: space-between; padding: 4px 8px 26px; }
+.a-side-close { display: none; background: none; border: 0; color: #fff; padding: 6px; }
+.a-group { margin-bottom: 22px; display: flex; flex-direction: column; gap: 3px; }
+.a-group-title { font-family: var(--font-display); font-size: 12px; letter-spacing: 0.22em; text-transform: uppercase; color: rgba(255, 255, 255, 0.45); padding: 0 12px 8px; }
+.a-link {
+  position: relative; display: flex; align-items: center; gap: 12px; padding: 11px 14px; border-radius: 14px;
+  font-weight: 600; font-size: 14.5px; transition: background 0.2s, color 0.2s;
+}
+.a-link:hover { background: rgba(255, 255, 255, 0.07); color: #fff; }
+.a-link.active { background: rgba(193, 255, 114, 0.12); color: var(--lime); }
+.a-link.active::before { content: ''; position: absolute; left: -16px; top: 10px; bottom: 10px; width: 4px; border-radius: 0 4px 4px 0; background: var(--lime); }
+.a-side-foot { margin-top: auto; padding-top: 14px; border-top: 1px solid var(--line-dark); }
+.a-scrim { display: none; }
+
+.a-main { flex: 1; margin-left: var(--side-w); min-width: 0; display: flex; flex-direction: column; }
+.a-head {
+  position: sticky; top: 0; z-index: 90; display: flex; align-items: center; gap: 16px; padding: 14px 32px;
+  background: rgba(245, 248, 247, 0.88); backdrop-filter: blur(10px); border-bottom: 1px solid var(--line);
+}
+.a-menu { display: none; }
+.a-crumbs { display: flex; align-items: center; flex-wrap: wrap; font-size: 14px; color: var(--muted-strong); }
+.a-crumb { display: inline-flex; align-items: center; gap: 4px; }
+.a-crumb a:hover { color: var(--emerald-strong); }
+.a-crumb strong { color: var(--navy); }
+.a-head-right { margin-left: auto; display: flex; align-items: center; gap: 12px; }
+.a-profile { display: flex; align-items: center; gap: 10px; padding: 5px 16px 5px 5px; background: #fff; border: 1px solid var(--line); border-radius: var(--r-pill); }
+.a-avatar { width: 36px; height: 36px; border-radius: 50%; display: grid; place-items: center; background: var(--navy); color: var(--lime); font-weight: 800; font-size: 13px; }
+.a-profile-text { display: flex; flex-direction: column; line-height: 1.2; }
+.a-profile-text strong { font-size: 13.5px; color: var(--navy); }
+.a-profile-text small { font-size: 12px; color: var(--muted-strong); text-transform: capitalize; }
+.a-content { padding: 32px; width: 100%; max-width: 1440px; }
+
+/* shared admin page header (each page's CSS styles its own variant) */
+.ap-head { display: flex; align-items: flex-end; justify-content: space-between; gap: 16px; flex-wrap: wrap; margin-bottom: 28px; }
+.ap-head h1 { font-family: var(--font-display); text-transform: uppercase; letter-spacing: 0.04em; font-size: clamp(28px, 3.4vw, 38px); }
+.ap-head p { color: var(--muted-strong); margin-top: 6px; max-width: 620px; }
+.ap-actions { display: flex; gap: 10px; flex-wrap: wrap; }
+
+@media (max-width: 1020px) {
+  .a-main { margin-left: 0; }
+  .a-side { transform: translateX(-100%); box-shadow: var(--shadow-lg); }
+  .a-side.open { transform: none; }
+  .a-side-close { display: inline-flex; }
+  .a-scrim { display: block; position: fixed; inset: 0; z-index: 140; background: rgba(12, 29, 48, 0.55); opacity: 0; visibility: hidden; transition: 0.3s; }
+  .a-scrim.show { opacity: 1; visibility: visible; }
+  .a-menu { display: inline-grid; }
+  .a-head { padding: 12px 18px; }
+  .a-content { padding: 22px 18px 40px; }
+}
+@media (max-width: 560px) {
+  .a-profile-text { display: none; }
+  .a-profile { padding-right: 5px; }
+  .a-crumbs { font-size: 13px; }
+}
+
+/* table density preference (Settings > Application preferences) */
+:root[data-density='compact'] .table td { padding-top: 9px; padding-bottom: 9px; }
+:root[data-density='compact'] .table th { padding-top: 10px; padding-bottom: 10px; }
