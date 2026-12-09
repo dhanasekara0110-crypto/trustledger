@@ -63,6 +63,26 @@ END;
 $$ LANGUAGE plpgsql;
 """
 
+EXPENSE_FN = """
+CREATE OR REPLACE FUNCTION tl_guard_expense() RETURNS trigger AS $$
+BEGIN
+  IF TG_OP = 'DELETE' THEN
+    RAISE EXCEPTION 'Financial records can never be deleted';
+  END IF;
+  IF NEW.txn_id IS DISTINCT FROM OLD.txn_id OR NEW.category IS DISTINCT FROM OLD.category
+     OR NEW.amount IS DISTINCT FROM OLD.amount OR NEW.spent_at IS DISTINCT FROM OLD.spent_at
+     OR NEW.method IS DISTINCT FROM OLD.method OR NEW.payee IS DISTINCT FROM OLD.payee
+     OR NEW.reference IS DISTINCT FROM OLD.reference OR NEW.recorded_by_id IS DISTINCT FROM OLD.recorded_by_id THEN
+    RAISE EXCEPTION 'Expense % is immutable; use a reversal', OLD.txn_id;
+  END IF;
+  IF OLD.status = 'reversed' AND NEW.status IS DISTINCT FROM OLD.status THEN
+    RAISE EXCEPTION 'Expense % is already reversed', OLD.txn_id;
+  END IF;
+  RETURN NEW;
+END;
+$$ LANGUAGE plpgsql;
+"""
+
 APPEND_ONLY_TABLES = ['audit_auditlog', 'accounts_loginlog', 'payments_paymentreversal']
 
 
@@ -80,6 +100,7 @@ def install_guards(sender=None, **kwargs):
         cur.execute(BLOCK_FN)
         cur.execute(PAYMENT_FN)
         cur.execute(DONATION_FN)
+        cur.execute(EXPENSE_FN)
         for table in APPEND_ONLY_TABLES:
             if not _exists(cur, table):
                 continue
@@ -89,7 +110,8 @@ def install_guards(sender=None, **kwargs):
             cur.execute(f'DROP TRIGGER IF EXISTS tl_no_truncate ON {table}')
             cur.execute(f'CREATE TRIGGER tl_no_truncate BEFORE TRUNCATE ON {table} '
                         f'FOR EACH STATEMENT EXECUTE FUNCTION tl_block_mutation()')
-        for table, fn in (('payments_payment', 'tl_guard_payment'), ('donations_donation', 'tl_guard_donation')):
+        for table, fn in (('payments_payment', 'tl_guard_payment'), ('donations_donation', 'tl_guard_donation'),
+                         ('expenses_expense', 'tl_guard_expense')):
             if _exists(cur, table):
                 cur.execute(f'DROP TRIGGER IF EXISTS tl_guard ON {table}')
                 cur.execute(f'CREATE TRIGGER tl_guard BEFORE UPDATE OR DELETE ON {table} '

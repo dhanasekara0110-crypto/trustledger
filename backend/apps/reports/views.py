@@ -12,6 +12,8 @@ from apps.core.cache_utils import summary_version
 from apps.core.pagination import StandardPagination
 from apps.core.utils import apply_range, d0, mask_phone, resolve_range
 from apps.donations.models import Donation
+from apps.expenses import balance as ledger
+from apps.expenses.models import Expense
 from apps.members.models import Member
 from apps.payments.models import Payment
 
@@ -48,7 +50,9 @@ class SummaryView(APIView):
         start, end = resolve_range(p)
         pay = apply_range(_confirmed(Payment), p, 'paid_at')
         don = apply_range(_confirmed(Donation), p, 'paid_at')
-        pay_block, don_block = _sum_block(pay), _sum_block(don)
+        exp = apply_range(_confirmed(Expense), p, 'spent_at')
+        pay_block, don_block, exp_block = _sum_block(pay), _sum_block(don), _sum_block(exp)
+        income = pay_block['total'] + don_block['total']
 
         now = timezone.localtime()
         today = now.date()
@@ -63,17 +67,19 @@ class SummaryView(APIView):
             collection[name] = {
                 'payments': d0(_confirmed(Payment).filter(paid_at__gte=since).aggregate(t=Sum('amount'))['t']),
                 'donations': d0(_confirmed(Donation).filter(paid_at__gte=since).aggregate(t=Sum('amount'))['t']),
+                'expenses': d0(_confirmed(Expense).filter(spent_at__gte=since).aggregate(t=Sum('amount'))['t']),
             }
 
         month_start = start or mk((today.replace(day=1) - timedelta(days=330)).replace(day=1))
         monthly = {}
-        for field, model in (('payments', Payment), ('donations', Donation)):
-            qs = _confirmed(model).filter(paid_at__gte=month_start)
+        for field, model, col in (('payments', Payment, 'paid_at'), ('donations', Donation, 'paid_at'),
+                                  ('expenses', Expense, 'spent_at')):
+            qs = _confirmed(model).filter(**{f'{col}__gte': month_start})
             if end:
-                qs = qs.filter(paid_at__lt=end)
-            for r in qs.annotate(m=TruncMonth('paid_at')).values('m').annotate(t=Sum('amount')):
+                qs = qs.filter(**{f'{col}__lt': end})
+            for r in qs.annotate(m=TruncMonth(col)).values('m').annotate(t=Sum('amount')):
                 monthly.setdefault(_month_key(r['m']), {'month': _month_key(r['m']), 'payments': d0(None),
-                                                        'donations': d0(None)})[field] = r['t']
+                                                        'donations': d0(None), 'expenses': d0(None)})[field] = r['t']
         data = {
             'total_members': Member.objects.filter(is_deleted=False).count(),
             'active_members': Member.objects.filter(is_deleted=False, status='active').count(),
@@ -81,6 +87,12 @@ class SummaryView(APIView):
             'transaction_count': pay_block['count'], 'donation_count': don_block['count'],
             'payment_methods': {'cash': pay_block['cash'], 'upi': pay_block['upi']},
             'donation_methods': {'cash': don_block['cash'], 'upi': don_block['upi']},
+            'total_expenses': exp_block['total'], 'expense_count': exp_block['count'],
+            'expense_methods': {'cash': exp_block['cash'], 'upi': exp_block['upi']},
+            # for the selected range: what came in minus what went out
+            'net_balance': income - exp_block['total'],
+            # all-time money on hand, ignoring the range filter
+            'available_balance': ledger.totals()['available'],
             'collection': collection,
             'monthly': [monthly[k] for k in sorted(monthly)],
             'generated_at': now.isoformat(),
@@ -114,11 +126,12 @@ class PeriodReportView(APIView):
         if start is None:
             start = timezone.localtime() - timedelta(days=self.DEFAULT_SPAN[period])
         out = {}
-        for field, model in (('payments', Payment), ('donations', Donation)):
-            qs = _confirmed(model).filter(paid_at__gte=start)
+        for field, model, col in (('payments', Payment, 'paid_at'), ('donations', Donation, 'paid_at'),
+                                  ('expenses', Expense, 'spent_at')):
+            qs = _confirmed(model).filter(**{f'{col}__gte': start})
             if end:
-                qs = qs.filter(paid_at__lt=end)
-            rows = (qs.annotate(b=TRUNC[period]('paid_at')).values('b')
+                qs = qs.filter(**{f'{col}__lt': end})
+            rows = (qs.annotate(b=TRUNC[period](col)).values('b')
                     .annotate(total=Sum('amount'), n=Count('id'), cash=Sum('amount', filter=Q(method='cash')),
                               upi=Sum('amount', filter=Q(method='upi'))).order_by('b'))
             for r in rows:
@@ -151,7 +164,7 @@ class MemberWiseView(APIView):
 
 
 class ExportView(APIView):
-    """GET /reports/export/{payments|donations|member-wise|members}/?file=xlsx|csv|pdf plus the same
+    """GET /reports/export/{payments|donations|expenses|member-wise|members}/?file=xlsx|csv|pdf plus the same
     filters as the list endpoints. Permission-checked and written to the audit log."""
     required_cap = 'reports.export'
 
@@ -160,6 +173,8 @@ class ExportView(APIView):
             raise NotFound()
         if kind == 'members' and not request.user.has_cap('members.sensitive'):
             raise PermissionDenied('You are not allowed to export member personal data.')
+        if kind == 'expenses' and not request.user.has_cap('expenses.view'):
+            raise PermissionDenied('You are not allowed to export expenses.')
         fmt = request.query_params.get('file', 'xlsx')
         if fmt not in ('xlsx', 'csv', 'pdf'):
             raise ValidationError({'file': 'Use xlsx, csv or pdf.'})

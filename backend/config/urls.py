@@ -3,7 +3,7 @@ from django.urls import include, path
 from drf_spectacular.views import SpectacularAPIView, SpectacularSwaggerView
 from rest_framework.permissions import AllowAny
 from rest_framework.routers import DefaultRouter
-
+from apps.expenses.views import ExpenseViewSet
 from apps.accounts import views as auth_views
 from apps.accounts.views import AdminViewSet
 from apps.audit.views import AuditLogViewSet
@@ -23,7 +23,7 @@ router.register('donations', DonationViewSet, basename='donation')
 router.register('admins', AdminViewSet, basename='admin')
 router.register('audit-logs', AuditLogViewSet, basename='auditlog')
 router.register('notifications', NotificationViewSet, basename='notification')
-
+router.register('expenses', ExpenseViewSet, basename='expense')
 auth_patterns = [
     path('token/', auth_views.LoginView.as_view()),  # path used by the React app
     path('login/', auth_views.LoginView.as_view()),  # spec alias

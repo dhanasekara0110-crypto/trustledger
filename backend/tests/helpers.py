@@ -1,5 +1,6 @@
 from decimal import Decimal
 
+from django.core.cache import cache
 from rest_framework.test import APIClient, APITestCase
 
 from apps.accounts.models import User
@@ -10,6 +11,10 @@ PASSWORD = 'Str0ng-Pass-9917'
 
 
 class Base(APITestCase):
+    def _pre_setup(self):
+        super()._pre_setup()
+        cache.clear()  # summary cache must never leak between tests
+
     def user(self, role=Role.SUPER_ADMIN, username=None, **kw):
         username = username or role.value if hasattr(role, 'value') else (username or role)
         return User.objects.create_user(username=username, email=f'{username}@example.in', password=PASSWORD,

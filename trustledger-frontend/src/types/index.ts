@@ -5,7 +5,7 @@ export interface Paginated<T> {
   results: T[];
 }
 
-export type MemberStatus = 'active' | 'inactive';
+export type MemberStatus = "active" | "inactive";
 
 export interface Member {
   id: number;
@@ -21,11 +21,10 @@ export interface Member {
   status: MemberStatus;
   joined_on?: string;
   created_at?: string;
-  /** Aggregate provided by the backend; may be absent. */
   total_paid?: number | string;
 }
 
-export type PaymentMethod = 'cash' | 'upi';
+export type PaymentMethod = "cash" | "upi";
 
 export interface Payment {
   id: number;
@@ -38,7 +37,7 @@ export interface Payment {
   description?: string;
   receipt_no?: string;
   created_at?: string;
-  status?: 'confirmed' | 'reversed';
+  status?: "confirmed" | "reversed";
   member_code?: string;
   time?: string;
   recorded_by?: string;
@@ -65,6 +64,43 @@ export interface AuditLog {
   description?: string;
 }
 
+/* Expense Types */
+
+export interface ExpenseCategory {
+  id: number;
+  name: string;
+  description?: string;
+  created_at?: string;
+}
+
+export interface Expense {
+  id: number;
+  title: string;
+  amount: number | string;
+  category: number;
+  category_name?: string;
+  date: string;
+  description?: string;
+  payment_method?: PaymentMethod;
+  reference?: string;
+  created_at?: string;
+}
+
+export interface Split {
+  total: number | string;
+  paid: number | string;
+  remaining: number | string;
+}
+
+export interface ExpenseSummary {
+  total_expenses: number | string;
+  expense_count?: number;
+  category_breakdown?: {
+    category: string;
+    amount: number | string;
+  }[];
+}
+
 export interface AuthUser {
   username: string;
   email?: string;
@@ -84,12 +120,16 @@ export interface MonthlyPoint {
   month: string;
   payments: number | string;
   donations: number | string;
+  expenses?: number | string;
 }
 
 export interface Summary {
   total_members: number;
   total_payments: number | string;
   total_donations: number | string;
+  total_expenses?: number | string;
+  net_balance?: number | string;
+  available_balance?: Split;
   monthly?: MonthlyPoint[];
 }
 

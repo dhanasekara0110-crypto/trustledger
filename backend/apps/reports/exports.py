@@ -10,12 +10,14 @@ from apps.audit import services as audit
 from apps.core.utils import apply_range, safe_cell
 from apps.donations.filters import apply_donation_filters
 from apps.donations.models import Donation
+from apps.expenses.filters import apply_expense_filters
+from apps.expenses.models import Expense
 from apps.members.models import Member
 from apps.members.views import apply_member_search
 from apps.payments.filters import apply_payment_filters
 from apps.payments.models import Payment
 
-KINDS = {'payments', 'donations', 'member-wise', 'members'}
+KINDS = {'payments', 'donations', 'expenses', 'member-wise', 'members'}
 MAX_ROWS = 100_000
 MAX_PDF_ROWS = 3_000
 
@@ -51,6 +53,19 @@ def _donations(p):
     return head, rows()
 
 
+def _expenses(p):
+    qs = apply_expense_filters(Expense.objects.select_related('recorded_by'), p).order_by('-spent_at', '-id')
+    head = ['Transaction ID', 'Date', 'Time', 'Category', 'Paid to', 'Amount', 'Method', 'Reference', 'Description',
+            'Status', 'Recorded by']
+
+    def rows():
+        for x in qs.iterator(chunk_size=2000):
+            t = _dt(x.spent_at)
+            yield [x.txn_id, t.date().isoformat(), t.strftime('%H:%M'), x.get_category_display(), x.payee, x.amount,
+                   x.get_method_display(), x.reference, x.description, x.get_status_display(), x.recorded_by.username]
+    return head, rows()
+
+
 def _member_wise(p):
     qs = apply_range(Payment.objects.filter(status='confirmed'), p, 'paid_at')
     qs = (qs.values('member_id').annotate(code=F('member__member_id'), name=F('member__name'), n=Count('id'),
@@ -78,7 +93,7 @@ def _members(p):
     return head, rows()
 
 
-BUILDERS = {'payments': _payments, 'donations': _donations, 'member-wise': _member_wise, 'members': _members}
+BUILDERS = {'payments': _payments, 'donations': _donations, 'expenses': _expenses, 'member-wise': _member_wise, 'members': _members}
 
 
 def _limited(rows, limit):

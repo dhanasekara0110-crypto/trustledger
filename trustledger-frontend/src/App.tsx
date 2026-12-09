@@ -15,6 +15,7 @@ import ForgotPassword from './pages/public/ForgotPassword';
 import ResetPassword from './pages/public/ResetPassword';
 
 // Admin pages are code-split so the public site stays light.
+const Expenses = lazy(() => import("./pages/admin/Expenses"));
 const Dashboard = lazy(() => import('./pages/admin/Dashboard'));
 const Members = lazy(() => import('./pages/admin/Members'));
 const MemberDetails = lazy(() => import('./pages/admin/MemberDetails'));
@@ -63,6 +64,7 @@ export default function App() {
               <Route path="members/:id" element={<MemberDetails />} />
               <Route path="payments" element={<Payments />} />
               <Route path="donations" element={<Donations />} />
+              <Route path="expenses" element={<Expenses />} />
               <Route path="reports" element={<Reports />} />
               <Route path="audit-logs" element={<AuditLogs />} />
               <Route path="security" element={<Security />} />

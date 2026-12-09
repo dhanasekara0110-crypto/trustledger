@@ -12,3 +12,6 @@ ALTER DEFAULT PRIVILEGES IN SCHEMA public GRANT USAGE, SELECT ON SEQUENCES TO tr
 REVOKE UPDATE, DELETE ON audit_auditlog, accounts_loginlog, payments_paymentreversal FROM trustledger_app;
 -- Financial tables: no DELETE at all (status columns may still be UPDATEd by the services).
 REVOKE DELETE ON payments_payment, donations_donation FROM trustledger_app;
+
+-- Expenses: no DELETE for the app role (status columns may still be UPDATEd by the reversal service).
+REVOKE DELETE ON expenses_expense FROM trustledger_app;

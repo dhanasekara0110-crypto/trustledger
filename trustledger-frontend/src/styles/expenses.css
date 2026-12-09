@@ -1,0 +1,22 @@
+/* EXPENSES - money going out. Brick red identity so it never reads as income. */
+.exp .ap-head h1 { color: #8a2f1d; }
+.exp-banner {
+  display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 14px; margin-bottom: 20px;
+}
+.exp-tile { padding: 18px 20px; border-radius: 24px; border: 1px solid var(--line); background: #fff; }
+.exp-tile small { display: block; font-size: 12px; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; color: var(--muted-strong); }
+.exp-tile b { display: block; margin-top: 6px; font-size: 24px; font-weight: 800; color: var(--navy); font-variant-numeric: tabular-nums; }
+.exp-tile.net { background: linear-gradient(120deg, #e9f7f1, #d6f0e5); border-color: rgba(21, 154, 117, 0.35); }
+.exp-tile.out { background: linear-gradient(120deg, #fdeeea, #f9ddd6); border-color: rgba(176, 58, 38, 0.3); }
+.exp-tile.out b { color: #8a2f1d; }
+.exp-tile .exp-split { margin-top: 4px; font-size: 13px; color: var(--muted-strong); }
+.exp-card { overflow: hidden; }
+.exp-filters { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; padding: 18px 20px; border-bottom: 1px solid var(--line); }
+.exp-search { flex: 1 1 260px; max-width: 360px; border-radius: var(--r-pill); }
+.exp-select, .exp-date input { height: 46px; padding: 0 14px; border-radius: var(--r-pill); border: 1.5px solid var(--line); background: #fff; font-size: 14.5px; }
+.exp-date { display: inline-flex; align-items: center; gap: 8px; font-size: 13px; font-weight: 700; color: var(--muted-strong); }
+.exp-sub { display: block; color: var(--muted-strong); }
+.exp .num { color: #8a2f1d; }
+.exp-cats { display: flex; flex-wrap: wrap; gap: 8px; padding: 14px 20px; border-bottom: 1px solid var(--line); }
+.exp-cats span { padding: 6px 12px; border-radius: var(--r-pill); background: #fdeeea; color: #8a2f1d; font-size: 13px; font-weight: 700; }
+@media (max-width: 640px) { .exp-search { max-width: none; flex-basis: 100%; } }

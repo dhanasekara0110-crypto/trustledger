@@ -17,6 +17,7 @@ from rest_framework.exceptions import NotFound, ValidationError
 from apps.audit import services as audit
 from apps.core.cache_utils import bump_summary_version
 from apps.core.exceptions import ConflictError, DuplicateSuspected
+from apps.expenses import balance as ledger
 from apps.members.models import Member
 from apps.notifications import services as sms
 from apps.notifications.models import Notification
@@ -126,6 +127,9 @@ def _reverse_locked(member, payment, actor, reason, ip):
 @transaction.atomic
 def reverse_payment(*, payment_id, actor, reason, ip=None):
     member, payment = _locked_payment(payment_id)
+    if payment.status == Payment.Status.CONFIRMED:
+        ledger.lock_ledger()
+        ledger.ensure_not_negative_after(-payment.amount)  # reversing income must not leave expenses unfunded
     before = _snap(payment)
     _reverse_locked(member, payment, actor, reason, ip)
     audit.record(action='payment_reverse', entity_type='payment', entity_id=payment.txn_id, actor=actor, ip=ip,
@@ -146,6 +150,9 @@ def correct_payment(*, payment_id, actor, reason, amount, method, reference, pai
         prev = Payment.objects.filter(idempotency_key=idempotency_key).first()
         if prev:
             return prev
+    if old.status == Payment.Status.CONFIRMED and amount < old.amount:
+        ledger.lock_ledger()
+        ledger.ensure_not_negative_after(amount - old.amount)
     before = _snap(old)
     old_amount = old.amount
     _reverse_locked(member, old, actor, f'Corrected: {reason}', ip)  # frees the UPI ref for the replacement

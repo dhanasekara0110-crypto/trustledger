@@ -8,6 +8,7 @@ from rest_framework.exceptions import NotFound, ValidationError
 from apps.audit import services as audit
 from apps.core.cache_utils import bump_summary_version
 from apps.core.exceptions import ConflictError
+from apps.expenses import balance as ledger
 from apps.notifications import services as sms
 
 from .models import Donation, Donor
@@ -88,6 +89,8 @@ def reverse_donation(*, donation_id, actor, reason, ip=None):
     d.donor = donor
     if d.status == Donation.Status.REVERSED:
         raise ConflictError('This donation has already been reversed.')
+    ledger.lock_ledger()
+    ledger.ensure_not_negative_after(-d.amount)  # reversing income must not leave expenses unfunded
     before = _snap(d)
     d.status = Donation.Status.REVERSED
     d.reversed_at = timezone.now()
